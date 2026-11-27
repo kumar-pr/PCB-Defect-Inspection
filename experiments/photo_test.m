@@ -1,5 +1,6 @@
 clear; close all; clc;
-folder = fullfile(fileparts(mfilename('fullpath')), 'data', 'photos');
+root = fileparts(fileparts(mfilename('fullpath')));
+folder = fullfile(root, 'data', 'esp32');
 faultyName = 'faulty1.jpg';
 
 photoG = load_photo(fullfile(folder, 'good.jpg'));
@@ -21,4 +22,10 @@ for i=1:size(boxes, 1)
 end
 hold off;
 subplot(1, 3, 3); imshow(changed); title({'what changed', '(after the 3 px tolerance, opening, closing)'});
-saveas(gcf, 'photo_test.png');
+outDir = fullfile(root, 'results', 'real_board');
+
+if ~exist(outDir, 'dir')
+    mkdir(outDir);
+end
+
+saveas(gcf, fullfile(outDir, 'photo_test.png'));
