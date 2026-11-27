@@ -1,0 +1,31 @@
+# MATLAB temporary and autosave files
+*.asv
+*.m~
+*.autosave
+*.mex*
+*.slxc
+slprj/
+codegen/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Locally downloaded DeepPCB dataset
+/data/deeppcb/*
+!/data/deeppcb/README.md
+
+# Generated benchmark visualizations
+/results/baseline/*.png
+/results/robustness/*.png
+/results/morphology/*.png
+/results/color_analysis/*.png
+
+# Generated camera inspection output
+/results/real_board/app_result.png
+
+# Temporary files and archives
+*.tmp
+*.log
+*.zip
