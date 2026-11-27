@@ -1,8 +1,12 @@
 clear; close all; clc;
 ids={'20085291', '12100000', '44000011', '90100000', '50600050', ...
        '00041200', '12000001', '12300060', '13000198', '77000100', '92000111'};
-out = fullfile(fileparts(mfilename('fullpath')), 'outputs');
-if ~exist(out, 'dir'), mkdir(out); end
+root = fileparts(fileparts(mfilename('fullpath')));
+out = fullfile(root, 'results', 'baseline');
+
+if ~exist(out, 'dir')
+    mkdir(out);
+end
 
 fprintf('%-10s %9s %7s %14s\n', 'board', 'labelled', 'found', 'false alarms');
 for i = 1:numel(ids)
