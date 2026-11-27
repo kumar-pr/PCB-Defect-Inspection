@@ -11,8 +11,9 @@ function setup()
     addpath(fullfile(root, 'src', 'restoration'));
     addpath(fullfile(root, 'src', 'camera'));
 
-    % Experimental evaluation scripts
+    % Experiments and project utilities
     addpath(fullfile(root, 'experiments'));
+    addpath(fullfile(root, 'scripts'));
 
     % Check required toolbox
     if ~license('test', 'image_toolbox')
@@ -23,13 +24,18 @@ function setup()
     fprintf('---------------------\n');
     fprintf('Project paths configured successfully.\n\n');
 
-    fprintf('Available commands:\n');
+    fprintf('Dataset preparation:\n');
+    fprintf('  prepare_deeppcb(sourceDir)\n\n');
+
+    fprintf('Available experiments:\n');
     fprintf('  main             - Baseline evaluation\n');
     fprintf('  stress_test      - Robustness evaluation\n');
     fprintf('  morphology_demo  - Morphological validation\n');
     fprintf('  color_test       - Colour-space analysis\n');
     fprintf('  photo_test       - Physical board inspection\n');
-    fprintf('  save_outputs     - Generate detection outputs\n');
-    fprintf('  pcb_app          - Interactive inspection GUI\n\n');
+    fprintf('  save_outputs     - Generate detection outputs\n\n');
+
+    fprintf('Interactive application:\n');
+    fprintf('  pcb_app          - PCB inspection GUI\n\n');
 
 end
