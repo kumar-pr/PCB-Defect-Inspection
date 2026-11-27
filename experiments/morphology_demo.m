@@ -36,4 +36,11 @@ title({'3. erosion: copper shrunk by 2 px', 'missing copper must be INSIDE this'
 V = 1 + double(steps.BT); V(steps.extra) = 3; V(steps.missing) = 4;
 subplot(1, 4, 4); imshow(ind2rgb(V(rr, cc), cmap));
 title({'4. what is left: real defects only', 'red = extra, blue = missing'});
-saveas(gcf, 'morphology_demo.png');
+root = fileparts(fileparts(mfilename('fullpath')));
+outDir = fullfile(root, 'results', 'morphology');
+
+if ~exist(outDir, 'dir')
+    mkdir(outDir);
+end
+
+saveas(gcf, fullfile(outDir, 'morphology_demo.png'));
