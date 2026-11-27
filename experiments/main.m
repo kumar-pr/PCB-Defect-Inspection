@@ -61,4 +61,11 @@ end
 hold off;
 title({sprintf('6. Result: %d of %d found, %d false alarms', sum(found), numel(found), falseAlarms), ...
        'red / blue = ours, green = label'});
-saveas(gcf, 'result.png');
+root = fileparts(fileparts(mfilename('fullpath')));
+outDir = fullfile(root, 'results', 'baseline');
+
+if ~exist(outDir, 'dir')
+    mkdir(outDir);
+end
+
+saveas(gcf, fullfile(outDir, 'result.png'));
