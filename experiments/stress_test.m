@@ -70,4 +70,11 @@ for k = 1:n
     subplot(2, n, n + k); imshow(S(rr, cc));
     title({['+ ' show{k,3}],sprintf('%d of 9 found, %d false', sum(f), fa)});
 end
-saveas(gcf, 'stress_test.png');
+root = fileparts(fileparts(mfilename('fullpath')));
+outDir = fullfile(root, 'results', 'robustness');
+
+if ~exist(outDir, 'dir')
+    mkdir(outDir);
+end
+
+saveas(gcf, fullfile(outDir, 'stress_test.png'));
