@@ -2,10 +2,13 @@ function pcb_app
 
 phoneWords = {'DroidCam', 'Iriun', 'Phone', 'Virtual', 'Camo'};
 
-app.folder = fullfile(fileparts(mfilename('fullpath')), 'data', 'photos');
+root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
+
+app.folder = fullfile(root, 'data', 'esp32');
 if ~exist(app.folder, 'dir'), mkdir(app.folder); end
-outDir = fullfile(fileparts(mfilename('fullpath')), 'outputs');
-if ~exist(outDir, 'dir'), mkdir(outDir); end
+
+app.outDir = fullfile(root, 'results', 'real_board');
+if ~exist(app.outDir, 'dir'), mkdir(app.outDir); end
 app.cam = [];
 app.camText = 'no phone camera: buttons 1 and 2 load photo files';
 try
@@ -124,7 +127,7 @@ end
 hold(app.axF, 'off');
 set(app.status, 'String', sprintf('%d changes found', size(boxes, 1)));
 frame = getframe(app.fig);
-imwrite(frame.cdata, fullfile(fileparts(mfilename('fullpath')), 'outputs', 'app_result.png'));
+imwrite(frame.cdata, fullfile(app.outDir, 'app_result.png'));
 end
 function img = get_photo(app, name)
 img = [];
