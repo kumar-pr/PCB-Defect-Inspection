@@ -48,4 +48,11 @@ figure('Name', 'Colour', 'Position',[40 80 1500 480]);
 subplot(1, 3, 1); imshow(CS); title({'colour "photo"', 'copper = orange, board = green'});
 subplot(1, 3, 2); imshow(rgb2gray(CS)); title({'grayscale: copper 0.526, board 0.514', 'almost the same - detector finds 0'});
 subplot(1, 3, 3); imshow(hsvS(:, :, 1), []); title({'hue: copper 0.07, board 0.36', 'clearly different - detector works'});
-saveas(gcf, 'color_test.png');
+root = fileparts(fileparts(mfilename('fullpath')));
+outDir = fullfile(root, 'results', 'color_analysis');
+
+if ~exist(outDir, 'dir')
+    mkdir(outDir);
+end
+
+saveas(gcf, fullfile(outDir, 'color_test.png'));
